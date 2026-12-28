@@ -15,7 +15,7 @@ Future<void> main(List<String> args) async {
   final orgName = args.length >= 3 ? args[2] : 'com';
 
   const templateRepo =
-      'https://github.com/Akash-appdid/flutter-new-updated-getx-template.git';
+      'https://github.com/pranayjha-appdid/TeamB-Latest-Base-Template.git';
 
   final tempDir = Directory.systemTemp.createTempSync('flutter_template_');
 
@@ -91,7 +91,7 @@ Future<void> main(List<String> args) async {
     print('\nReplacing old package imports...');
     await replacePackageImports(
       Directory('$projectName/lib'),
-      oldPackageName: 'relief_app',
+      oldPackageName: readPackageName('${tempDir.path}/pubspec.yaml'),
       newPackageName: projectName,
     );
 
@@ -263,6 +263,19 @@ Future<void> replacePubspecDependencies({
   final finalText = '$projectTop\n\n$templateFromDependencies\n';
 
   projectPubspec.writeAsStringSync(finalText);
+}
+
+/// The template's own package name, taken from its pubspec.yaml, so renaming
+/// keeps working when the template is renamed or swapped.
+String readPackageName(String pubspecPath) {
+  final match = RegExp(r'^name:\s*([a-z0-9_]+)', multiLine: true)
+      .firstMatch(File(pubspecPath).readAsStringSync());
+
+  if (match == null) {
+    throw 'Package name not found in $pubspecPath';
+  }
+
+  return match.group(1)!;
 }
 
 Future<void> replacePackageImports(
