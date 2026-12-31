@@ -15,7 +15,7 @@ Future<void> main(List<String> args) async {
   final orgName = args.length >= 3 ? args[2] : 'com';
 
   const templateRepo =
-      'https://github.com/pranayjha-appdid/TeamB-Latest-Base-Template.git';
+      'https://git.appdid.work/flutter-applications-appdid/flutter_template.git';
 
   final tempDir = Directory.systemTemp.createTempSync('flutter_template_');
 
