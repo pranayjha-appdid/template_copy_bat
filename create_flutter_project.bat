@@ -55,7 +55,7 @@ echo Creating fresh Flutter project...
 echo Project name: %PROJECT_NAME%
 echo Flutter version: %FLUTTER_VERSION%
 echo Org: %ORG_NAME%
-call fvm spawn %FLUTTER_VERSION% create --org %ORG_NAME% %PROJECT_NAME%
+call fvm spawn %FLUTTER_VERSION% create --platforms=android,ios --org %ORG_NAME% %PROJECT_NAME%
 if errorlevel 1 exit /b 1
 
 echo.
@@ -80,6 +80,12 @@ echo.
 echo Copying analysis_options.yaml...
 if exist "%TEMP_TEMPLATE_DIR%\analysis_options.yaml" (
   copy /Y "%TEMP_TEMPLATE_DIR%\analysis_options.yaml" "%PROJECT_NAME%\analysis_options.yaml"
+)
+
+echo.
+echo Copying .gitlab folder...
+if exist "%TEMP_TEMPLATE_DIR%\.gitlab" (
+  xcopy "%TEMP_TEMPLATE_DIR%\.gitlab" "%PROJECT_NAME%\.gitlab" /E /I /Y /H
 )
 
 echo.

@@ -41,6 +41,7 @@ Future<void> main(List<String> args) async {
       'spawn',
       flutterVersion,
       'create',
+      '--platforms=android,ios',
       '--org',
       orgName,
       projectName,
@@ -79,6 +80,12 @@ Future<void> main(List<String> args) async {
     final templateAnalysis = File('${tempDir.path}/analysis_options.yaml');
     if (templateAnalysis.existsSync()) {
       templateAnalysis.copySync('$projectName/analysis_options.yaml');
+    }
+
+    print('\nCopying .gitlab folder...');
+    final templateGitlab = Directory('${tempDir.path}/.gitlab');
+    if (templateGitlab.existsSync()) {
+      await copyDirectory(templateGitlab, Directory('$projectName/.gitlab'));
     }
 
     print('\nReplacing pubspec dependencies section from template...');
