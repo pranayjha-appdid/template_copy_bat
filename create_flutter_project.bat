@@ -22,7 +22,7 @@ if "%ORG_NAME%"=="" (
   set ORG_NAME=com
 )
 
-set TEMPLATE_REPO=https://github.com/Akash-appdid/flutter-new-updated-getx-template.git
+set TEMPLATE_REPO=https://git.appdid.work/flutter-applications-appdid/flutter_template.git
 set TEMP_TEMPLATE_DIR=%TEMP%\flutter_template_%RANDOM%%RANDOM%
 
 if exist "%PROJECT_NAME%" (
@@ -91,13 +91,13 @@ if errorlevel 1 exit /b 1
 echo.
 echo Replacing old package imports...
 
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-ChildItem -LiteralPath '%PROJECT_NAME%\lib' -Recurse -File -Filter *.dart | ForEach-Object { $content = Get-Content -LiteralPath $_.FullName -Raw; $content = $content -replace 'package:relief_app/', 'package:%PROJECT_NAME%/'; Set-Content -LiteralPath $_.FullName -Value $content }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $old=[regex]::Match((Get-Content -LiteralPath '%TEMP_TEMPLATE_DIR%\pubspec.yaml' -Raw), '(?m)^name:\s*([a-z0-9_]+)').Groups[1].Value; if(-not $old){ throw 'Template package name not found' }; Get-ChildItem -LiteralPath '%PROJECT_NAME%\lib' -Recurse -File -Filter *.dart | ForEach-Object { $content = [IO.File]::ReadAllText($_.FullName); $updated = $content.Replace('package:' + $old + '/', 'package:%PROJECT_NAME%/'); if($updated -cne $content){ [IO.File]::WriteAllText($_.FullName, $updated) } }"
 if errorlevel 1 exit /b 1
 
 echo.
 echo Setting FVM version inside project...
 cd %PROJECT_NAME%
-call fvm use %FLUTTER_VERSION%
+call fvm use %FLUTTER_VERSION% --force
 if errorlevel 1 exit /b 1
 
 echo.
